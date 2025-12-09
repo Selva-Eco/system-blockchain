@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* SELVA Design System - Nature-inspired blockchain traceability */
+
+@layer base {
+  :root {
+    /* SELVA Color Palette */
+    --background: 140 20% 97%;
+    --foreground: 150 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 30% 10%;
+
+    /* Forest Green Primary */
+    --primary: 150 55% 22%;
+    --primary-foreground: 140 20% 98%;
+
+    /* Ocean Blue Secondary */
+    --secondary: 205 45% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted Earth Tones */
+    --muted: 140 15% 92%;
+    --muted-foreground: 150 10% 40%;
+
+    /* Orange Accent */
+    --accent: 32 95% 44%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 20% 88%;
+    --input: 140 20% 88%;
+    --ring: 150 55% 22%;
+
+    --radius: 0.75rem;
+
+    /* Custom SELVA tokens */
+    --selva-forest: 150 55% 22%;
+    --selva-forest-light: 150 45% 35%;
+    --selva-ocean: 205 45% 40%;
+    --selva-ocean-light: 205 55% 55%;
+    --selva-orange: 32 95% 44%;
+    --selva-orange-light: 32 90% 55%;
+    --selva-leaf: 120 40% 45%;
+    --selva-earth: 30 30% 35%;
+
+    /* Gradients */
+    --gradient-forest: linear-gradient(135deg, hsl(150 55% 22%) 0%, hsl(150 45% 35%) 100%);
+    --gradient-ocean: linear-gradient(135deg, hsl(205 45% 40%) 0%, hsl(205 55% 55%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(32 95% 44%) 0%, hsl(45 90% 55%) 100%);
+    --gradient-hero: linear-gradient(160deg, hsl(150 55% 22%) 0%, hsl(205 45% 40%) 50%, hsl(150 45% 35%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(150 30% 20% / 0.08);
+    --shadow-md: 0 8px 24px -8px hsl(150 30% 20% / 0.12);
+    --shadow-lg: 0 16px 48px -16px hsl(150 30% 20% / 0.16);
+    --shadow-glow: 0 0 32px hsl(150 55% 22% / 0.2);
+
+    --sidebar-background: 140 20% 97%;
+    --sidebar-foreground: 150 30% 10%;
+    --sidebar-primary: 150 55% 22%;
+    --sidebar-primary-foreground: 140 20% 98%;
+    --sidebar-accent: 140 15% 92%;
+    --sidebar-accent-foreground: 150 30% 10%;
+    --sidebar-border: 140 20% 88%;
+    --sidebar-ring: 150 55% 22%;
+  }
+
+  .dark {
+    --background: 150 25% 8%;
+    --foreground: 140 20% 95%;
+
+    --card: 150 20% 12%;
+    --card-foreground: 140 20% 95%;
+
+    --popover: 150 20% 12%;
+    --popover-foreground: 140 20% 95%;
+
+    --primary: 150 50% 45%;
+    --primary-foreground: 150 30% 5%;
+
+    --secondary: 205 50% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 150 15% 18%;
+    --muted-foreground: 140 15% 65%;
+
+    --accent: 32 90% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 20%;
+    --input: 150 15% 20%;
+    --ring: 150 50% 45%;
+
+    --selva-forest: 150 50% 45%;
+    --selva-forest-light: 150 45% 55%;
+    --selva-ocean: 205 50% 50%;
+    --selva-ocean-light: 205 55% 60%;
+    --selva-orange: 32 90% 55%;
+
+    --sidebar-background: 150 20% 10%;
+    --sidebar-foreground: 140 20% 95%;
+    --sidebar-primary: 150 50% 45%;
+    --sidebar-primary-foreground: 150 30% 5%;
+    --sidebar-accent: 150 15% 18%;
+    --sidebar-accent-foreground: 140 20% 95%;
+    --sidebar-border: 150 15% 20%;
+    --sidebar-ring: 150 50% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .text-gradient-forest {
+    @apply bg-gradient-to-r from-primary to-selva-forest-light bg-clip-text text-transparent;
+  }
+
+  .text-gradient-ocean {
+    @apply bg-gradient-to-r from-secondary to-selva-ocean-light bg-clip-text text-transparent;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
